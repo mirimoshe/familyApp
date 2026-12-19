@@ -1,0 +1,30 @@
+# Dependabot opens pull requests when dependencies have updates.
+# Security updates are always opened, whatever the rules below say.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # Expo pins compatible versions per SDK: major upgrades happen together
+    # with an SDK upgrade (`npx expo install --fix`), never one package at a time.
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
+    # One pull request for all Expo and React Native packages, one for the rest.
+    groups:
+      expo:
+        patterns:
+          ['expo', 'expo-*', '@expo/*', 'react', 'react-dom', 'react-native', 'react-native-*']
+      other:
+        patterns: ['*']
+    commit-message:
+      prefix: chore
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: chore
