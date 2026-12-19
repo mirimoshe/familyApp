@@ -1,0 +1,7 @@
+# All text files use LF line endings, on every OS (matches Prettier)
+* text=auto eol=lf
+
+# Binary files are never converted
+*.png binary
+*.jpg binary
+*.ico binary
